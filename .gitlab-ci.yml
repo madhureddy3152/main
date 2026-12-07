@@ -1,0 +1,177 @@
+stages:
+
+  - build-backend
+
+  - build-frontend
+
+  - deploy
+ 
+variables:
+
+  DOCKER_BUILDKIT: "1"
+
+  COMPOSE_DOCKER_CLI_BUILD: "1"
+
+  APP_PATH: "/home/ubuntu/scalozitsm_test"
+
+  DEPLOY_BRANCH: "main"
+
+  FRONTEND_CONTAINER: "scalozitsm_frontend"
+
+  WEB_ROOT: "/home/ubuntu/scalozitsm_test/frontend/build"
+
+  RUNNER_TAG: "docker"
+
+  COMPOSE_PROJECT_NAME: "scalozitsm_test"
+
+  VITE_API_URL: "/api/v1"
+
+  REACT_APP_API_BASE_URL: "/api/v1"
+
+  VITE_WORKSPACE_URL: "https://workspacetest.scaloz.com"
+
+  GIT_DEPTH: "1"
+before_script:
+
+  - cd "$APP_PATH"
+
+  - git config --global --add safe.directory "$APP_PATH"
+
+  - git config --global --add safe.directory "$CI_PROJECT_DIR"
+
+  - git remote set-url origin "$CI_REPOSITORY_URL" 2>/dev/null || true
+
+  - git fetch "$CI_REPOSITORY_URL" || git fetch "$CI_PROJECT_DIR" || git fetch origin
+
+  - git reset --hard "$CI_COMMIT_SHA"
+
+  - echo "=== Checking runner disk space before cleanup ==="
+
+  - df -h / || true
+
+  - echo "=== Cleaning docker build cache, containers, and dangling images ==="
+
+  - docker builder prune -af 2>/dev/null || true
+
+  - docker image prune -af 2>/dev/null || true
+
+  - docker container prune -f 2>/dev/null || true
+
+  - rm -rf /tmp/* /var/tmp/* 2>/dev/null || true
+
+  - echo "=== Checking runner disk space after cleanup ==="
+
+  - df -h / || true
+ 
+build-backend:
+
+  stage: build-backend
+
+  tags:
+
+    - $RUNNER_TAG
+
+  script:
+
+    - |
+
+      if docker compose version >/dev/null 2>&1; then
+
+        docker compose build backend
+
+      else
+
+        docker-compose build backend
+
+      fi
+
+  only:
+
+    - main
+ 
+build-frontend:
+
+  stage: build-frontend
+
+  tags:
+
+    - $RUNNER_TAG
+
+  script:
+
+    - |
+
+      if docker compose version >/dev/null 2>&1; then
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker compose build frontend
+
+      else
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker-compose build frontend
+
+      fi
+
+  only:
+
+    - main
+ 
+deploy:
+
+  stage: deploy
+
+  tags:
+
+    - $RUNNER_TAG
+
+  script:
+
+    - |
+
+      docker rm -f "$FRONTEND_CONTAINER" || true
+
+      if docker compose version >/dev/null 2>&1; then
+
+        echo "Using Docker Compose V2"
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker compose down --remove-orphans
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker compose up -d --force-recreate
+
+      else
+
+        echo "Using Docker Compose V1"
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker-compose down --remove-orphans
+
+        VITE_API_URL="$VITE_API_URL" REACT_APP_API_BASE_URL="$REACT_APP_API_BASE_URL" docker-compose up -d --force-recreate
+
+      fi
+ 
+    - |
+
+      FRONTEND_CID=$(docker ps -q -f "name=$FRONTEND_CONTAINER" | head -n 1)
+
+      if [ -n "$FRONTEND_CID" ]; then
+
+        echo "Syncing frontend build to $WEB_ROOT..."
+
+        mkdir -p ./temp_html
+
+        docker cp "$FRONTEND_CID":/usr/share/nginx/html/. ./temp_html/
+
+        docker run --rm -u 0:0 -v "$PWD/temp_html:/src" -v "$WEB_ROOT:/target" alpine sh -c "rm -rf /target/* && cp -a /src/. /target/ && chmod -R 755 /target"
+
+        rm -rf ./temp_html
+
+      fi
+ 
+    # Auto-clean disk storage on EC2
+    - docker image prune -af 2>/dev/null || true
+
+    - docker builder prune -af 2>/dev/null || true
+
+  only:
+
+    - main
+
+ 

@@ -1,0 +1,48 @@
+services:
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        - VITE_API_URL=${VITE_API_URL:-/api/v1}
+        - VITE_WORKSPACE_URL=${VITE_WORKSPACE_URL:-https://workspacetest.scaloz.com}
+        - VITE_OPSIQ_BASE_DOMAIN=${VITE_OPSIQ_BASE_DOMAIN:-itsmtest.scaloz.com}
+    container_name: scalozitsm_frontend
+    ports:
+      - "3000:80"
+    env_file:
+      - path: ./frontend/.env
+        required: false
+    depends_on:
+      - backend
+    networks:
+      - xevyte-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: always
+
+  backend:
+    build: ./backend
+    container_name: scalozitsm_backend
+    ports:
+      - "5000:8000"
+    env_file:
+      - path: ./backend/.env
+        required: false
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - xevyte-net
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    restart: always
+
+networks:
+  xevyte-net:
+    driver: bridge

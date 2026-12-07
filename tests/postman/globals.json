@@ -1,0 +1,291 @@
+{
+    "id": "f14c420a-cd01-4264-80da-06aea853a905",
+    "name": "swamy's Workspace Globals",
+    "values": [
+        {
+            "key": "login_Url",
+            "value": "/auth/login",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "profile_creation_url",
+            "value": "/v1/applicants",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_locations_url",
+            "value": "/v1/locations/all",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_holidays_url",
+            "value": "/v1/holidays/by-location",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_employee_leaves_url",
+            "value": "/leaves/employee",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "apply_leave_url",
+            "value": "/leaves/apply",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_leave_status_url",
+            "value": "/leaves/status-details",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_reimburesments_categoris_rul",
+            "value": "/claims/categories",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "create_claim_request_url",
+            "value": "/claims/submit-bulk",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "create_travel_history_url",
+            "value": "/travel/create",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_travel_history_url",
+            "value": "/travel/employee/all",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_travel_pending_request_for_approval",
+            "value": "/travel/manager/pending",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "travel_approval_url",
+            "value": "/travel/approve",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_travel_approval_request_in_admin_url",
+            "value": "/travel/admin/travel-admins",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_assinged_reuqest_for_admin_url",
+            "value": "/travel/admin/assigned-requests",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "travel_approvaly_admin_url",
+            "value": "/travel/admin/assign",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "travel_admin_rejection_url",
+            "value": "/travel/admin/reject",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "upload_document_url",
+            "value": "/travel/admin/upload-pdfs",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "travel_manager_rejection_url",
+            "value": "/travel/reject",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "exit_management_url",
+            "value": "/v1/exit-management/resignations",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "exit_management_status_url",
+            "value": "/v1/exit-management/resignations",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_create_modify_tenant_url",
+            "value": "/tenants",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_create_modify_delete_product_url",
+            "value": "/products",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_add_delete_subscriptions",
+            "value": "/subscriptions",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_workspace_products",
+            "value": "/tenant/3/products",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "employee_onboarding_url",
+            "value": "/tenant-users/onboard",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_tenant_specific_users_url",
+            "value": "/tenant-users/tenant",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "modify-delete_tenanters_url",
+            "value": "/tenant-users",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "logout_url",
+            "value": "/auth/logout",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_profile_info_and_module_access_url",
+            "value": "/profile",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_modify_employee_detals_url",
+            "value": "/employees",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_claimssummary_url",
+            "value": "/claims/summary",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_claims_by_manager_url",
+            "value": "/claims/manager",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "create_modify_delete_support_level_url",
+            "value": "/v1/support-levels",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_create_modify_delete_assignment_groups_url",
+            "value": "/v1/assignment-groups",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_create_modify_delete_escalation_rules",
+            "value": "/v1/admin/escalation-rules",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Create_sla_url",
+            "value": "/v1/sla/bulk-upsert",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_sla_url",
+            "value": "/v1/sla",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "delete_sla_url",
+            "value": "/v1/sla/clear",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_create_modify_delete_users_url",
+            "value": "/v1/users",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "create_delete_category_subcategory_url",
+            "value": "/v1/categories",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "creating_get_routing_rules_url",
+            "value": "/v1/routing-rules",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "create_get_incident_url",
+            "value": "/v1/incidents",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "sla_configuration_url",
+            "value": "/v1/sla/internal-config",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_available_queues_url",
+            "value": "/v1/queues/available",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "change_password_url",
+            "value": "/auth/change-password",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "get_assigned_incidents_url",
+            "value": "/v1/queues/my",
+            "type": "default",
+            "enabled": true
+        }
+    ],
+    "_postman_variable_scope": "globals",
+    "_postman_exported_at": "2026-10-26T10:23:59.510Z",
+    "_postman_exported_using": "Postman/12.33.4"
+}

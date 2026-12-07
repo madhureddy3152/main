@@ -1,0 +1,149 @@
+/* =====================================================================
+   ITSM Admin Dashboard Chart Design Tokens v1.0
+   Scope: #itsm-dashboard (with :root fallback)
+   Source of Truth: ITSM Admin Dashboard Chart Guidelines v1.0
+   ===================================================================== */
+
+:root,
+#itsm-dashboard {
+  /* Categorical Series */
+  --chart-series-1: #2356C7; /* Brand Blue - Series 1 primary */
+  --chart-series-2: #5CBFED; /* Sky - Series 2 always direct-labelled */
+  --chart-context: #69666D;  /* Muted - Other / context series */
+  --chart-muted-fill: #99D7F4; /* Light sky - Context / de-emphasised marks */
+
+  /* Ordinal 4 Steps (Priority P1 -> P4) */
+  --chart-ord-1: #153784; /* P1 Critical (Darkest / most severe) */
+  --chart-ord-2: #2356C7; /* P2 High */
+  --chart-ord-3: #459BDF; /* P3 Moderate */
+  --chart-ord-4: #5CBFED; /* P4 Low */
+
+  /* Sequential 6 Steps (Magnitude: Light -> Dark) */
+  --chart-seq-1: #EEF6FD; /* Step 1 Low */
+  --chart-seq-2: #CFE3F6; /* Step 2 */
+  --chart-seq-3: #99D7F4; /* Step 3 */
+  --chart-seq-4: #459BDF; /* Step 4 */
+  --chart-seq-5: #2356C7; /* Step 5 */
+  --chart-seq-6: #153784; /* Step 6 High */
+  --chart-seq: #EEF6FD, #CFE3F6, #99D7F4, #459BDF, #2356C7, #153784;
+
+  /* Diverging Midpoint & Polarity */
+  --chart-diverging-pos: #2356C7;
+  --chart-diverging-neg: #B91C1C;
+  --chart-diverging-mid: #E3EAF1;
+
+  /* Grid, Baseline & Axes */
+  --chart-grid: #E3EAF1;      /* Solid 1px Line - horizontal only */
+  --chart-axis: #D3DCE6;      /* 1px Axis / baseline / crosshair */
+  --chart-baseline: #D3DCE6;
+
+  /* Typography Colors */
+  --chart-text: #2A262C;     /* Charcoal Ink - primary chart text */
+  --chart-text-2: #69666D;   /* Muted - secondary text / subtitles / ticks */
+
+  /* Status Colors (Dashboard-only extension - icon + label) */
+  --chart-danger: #B91C1C;    /* Breach / Down */
+  --chart-danger-bg: #FEE2E2;
+  --chart-warning: #B45309;   /* At risk */
+  --chart-warning-bg: #EEF6FD;
+  --chart-success: #047857;   /* Healthy / Within SLA */
+  --chart-success-bg: #ECFDF5;
+
+  /* Interaction & Tooltip */
+  --chart-action: #1B45A8;    /* Selected, focus, links */
+  --chart-hover: #153784;     /* Ordinal step 1 / hover */
+  --chart-tooltip-bg: #2A262C;
+  --chart-tooltip-title: rgba(255, 255, 255, 0.72);
+  --chart-tooltip-value: #FFFFFF;
+
+  /* Surface & Cards */
+  --chart-card-bg: #FFFFFF;
+  --chart-border: #CFE3F6;
+  --chart-card-radius: 9px;
+  --chart-card-shadow: 0 17px 38px rgba(27, 69, 168, 0.04);
+  --chart-card-padding: 24px;
+  --chart-surface-sunk: #EEF6FD; /* Gauge track */
+  --chart-table-row-hover: #F7FAFD;
+
+  /* Marks & Radii */
+  --chart-radius-bar: 4px;
+  --chart-line: 2px;
+  --chart-marker: 8px;
+  --chart-marker-ring: 2px;
+  --chart-ring-thickness: 18px;
+}
+
+/* Scoped layout & component styles for #itsm-dashboard */
+#itsm-dashboard {
+  font-family: 'Wix Madefor Display', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-synthesis: none;
+  color: var(--chart-text);
+}
+
+#itsm-dashboard .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Card Entrance Animation - runs once per page view */
+@keyframes itsmCardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#itsm-dashboard .itsm-chart-card-anim {
+  animation: itsmCardEntrance 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  border-radius: 8px !important;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  #itsm-dashboard .itsm-chart-card-anim,
+  #itsm-dashboard * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Pulse skeleton animation for loading state */
+@keyframes itsmSkeletonPulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+#itsm-dashboard .itsm-skeleton-pulse {
+  animation: itsmSkeletonPulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #itsm-dashboard .itsm-skeleton-pulse {
+    animation: none !important;
+    opacity: 0.8 !important;
+  }
+}
+
+/* Texture hatch patterns for color-blind accessibility */
+.itsm-hatch-45 {
+  background-image: repeating-linear-gradient(45deg, transparent, transparent 4px, rgba(255, 255, 255, 0.35) 4px, rgba(255, 255, 255, 0.35) 6px);
+}
+
+.itsm-hatch-135 {
+  background-image: repeating-linear-gradient(135deg, transparent, transparent 4px, rgba(255, 255, 255, 0.35) 4px, rgba(255, 255, 255, 0.35) 6px);
+}
+
+/* Focus ring specification: 3px #1B45A8 with 4px offset */
+#itsm-dashboard button:focus-visible,
+#itsm-dashboard [tabindex]:focus-visible {
+  outline: 3px solid var(--chart-action);
+  outline-offset: 4px;
+}

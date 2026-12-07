@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-20 -25 360 310" fill="none">
+  <!-- Base Shelf -->
+  <rect x="0" y="234" width="315" height="24" rx="12" fill="#BEE8FA" />
+
+  <!-- Domino 1 (Tilted 44deg) - Light Sky -->
+  <rect
+    x="38"
+    y="158"
+    width="62"
+    height="145"
+    rx="18"
+    transform="rotate(-44 38 158)"
+    fill="#5CBFED"
+  />
+
+  <!-- Domino 2 (Tilted 28deg) - Azure -->
+  <rect
+    x="100"
+    y="118"
+    width="62"
+    height="170"
+    rx="18"
+    transform="rotate(-28 100 118)"
+    fill="#459BDF"
+  />
+
+  <!-- Domino 3 (Tilted 12deg) - Brand Blue -->
+  <rect
+    x="165"
+    y="70"
+    width="62"
+    height="198"
+    rx="18"
+    transform="rotate(-12 165 70)"
+    fill="#2356C7"
+  />
+
+  <!-- Domino 4 (Upright) - Deep Blue -->
+  <rect x="228" y="12" width="68" height="226" rx="20" fill="#153784" />
+</svg>

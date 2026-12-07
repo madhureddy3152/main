@@ -1,0 +1,208 @@
+{
+    "id": "4d2910a2-064c-4c11-98a4-c1ebda0414db",
+    "name": "new.opsid",
+    "values": [
+        {
+            "key": "msp_Admin_Login_ID",
+            "value": "adminUser@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "msp_Admin_Password",
+            "value": "QWER1234@qwer",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "workspace_url",
+            "value": "https://workspacetest.scaloz.com/api",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "base_url",
+            "value": "https://testing-technologies.itsmtest.scaloz.com/api",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "ssobase_url",
+            "value": "https://testing-technologies.itsmtest.scaloz.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "workspace_tenant_name",
+            "value": "Testing Technologies ",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "workspace_tenantId",
+            "value": "test",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Manager_Employee_Id",
+            "value": "test79060",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Manager_Email_Id",
+            "value": "karen@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Agent_Employee_Id",
+            "value": "test70990",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Agent_Email_Id",
+            "value": "giovanni@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "User_Employee_Id",
+            "value": "test11606",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "User_Email_Id",
+            "value": "barneybarney@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_Admin_withOut_Internal_config",
+            "value": "customeradmin@CloudMatrix.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_User1_withOut_Internal_config",
+            "value": "cloudmatrixuser1@cloudmatrix.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_User2_withOut_Internal_config",
+            "value": "cloudmatrixuser2@cloudmatrix.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_Admin_with_Internal_config",
+            "value": "adminuser@DataBridge.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_manager1_with_Internal_config",
+            "value": "customermanager1@databridge.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_agent1_with_Internal_config",
+            "value": "customeragent2@databridge.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Customer_user1_with_Internal_config",
+            "value": "customeruser1@databridge.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "withOut_internal_config_customer_Name",
+            "value": "CloudMatrix",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "withOut_internal_config_customer_ID",
+            "value": "e14c80b3-f2d5-40b2-8c22-c5746ee27da4",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "MSP_ADMIN_ID",
+            "value": "82c0952b-75b1-4152-8561-e9f5d545f6c1",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "with_internal_config_customer_Name",
+            "value": "DataBridge",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "with_internal_config_customer_ID",
+            "value": "1ac6cc94-14a5-4f7c-b466-49e71efe457e",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Escalation_manager_Employee_Id",
+            "value": "test92519",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "Escalation_Manager_Email_Id",
+            "value": "escalationwaldo@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "ESCA_Agent_Employee_Id",
+            "value": "test87248",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "ESCA_Agent_Email_Id",
+            "value": "escadina@sharklasers.com",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "MSP_escalation_Group_ID",
+            "value": "961a9c03-d7b9-4dbe-a8e1-aa279d41e99f",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "All_Users_OneTime_Password",
+            "value": "Welcome123!",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "New_Password_For_All",
+            "value": "ASDF1234@asdf",
+            "type": "default",
+            "enabled": true
+        },
+        {
+            "key": "manager_Id",
+            "value": "0ccd134f-5aaf-4b75-aedf-b4ac1c03536b",
+            "type": "default",
+            "enabled": true
+        }
+    ],
+    "color": null,
+    "_postman_variable_scope": "environment",
+    "_postman_exported_at": "2026-10-28T06:11:53.527Z",
+    "_postman_exported_using": "Postman/12.34.1"
+}
